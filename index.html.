@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:230px;background:#11111e;padding:25px 15px;border-right:1px solid #29243e}
+.logo{font-size:25px;font-weight:bold;margin-bottom:40px}
+.logo span{color:#9875ff}
+nav button{display:block;width:100%;padding:15px;margin:6px 0;background:transparent;color:#aaa;border:0;text-align:left;border-radius:10px;cursor:pointer}
+nav button:hover,nav button.active{background:#29223f;color:white}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:22px;border-bottom:1px solid #29243e;display:flex;justify-content:space-between}
+.status{color:#7ee6ad;font-size:12px}
+.content{width:min(850px,100%);margin:auto;padding:35px 20px;flex:1;display:flex;flex-direction:column}
+.hero{text-align:center;margin:35px 0}
+h1{font-size:42px}
+h1 span{background:linear-gradient(90deg,#a276ff,#4ccaff);background-clip:text;color:transparent}
+p{color:#aaa;line-height:1.6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#171725;border:1px solid #302c49;padding:20px;border-radius:13px;color:white;text-align:left;cursor:pointer}
+.card:hover{border-color:#9875ff}
+.card strong{display:block;margin:10px 0}
+.card small{color:#aaa}
+.chat{margin-top:auto}
+.messages{display:flex;flex-direction:column;gap:12px;margin:25px 0}
+.msg{padding:14px;border-radius:12px;max-width:85%;white-space:pre-wrap;line-height:1.5}
+.bot{background:#19192b;align-self:start}
+.user{background:#6948c9;align-self:end}
+form{display:flex;gap:10px;background:#171725;padding:10px;border:1px solid #39334e;border-radius:13px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px}
+form button{background:#8059df;color:white;border:0;border-radius:9px;padding:12px;cursor:pointer}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+@media(max-width:600px){
+ aside{width:65px;padding:15px 5px}
+ .logo{font-size:0;text-align:center}
+ .logo:after{content:"N";font-size:25px;color:#9875ff}
+ nav button{font-size:0;text-align:center;padding:13px 2px}
+ nav button:after{font-size:18px}
+ nav button:nth-child(1):after{content:"✦"}
+ nav button:nth-child(2):after{content:"▧"}
+ nav button:nth-child(3):after{content:"⌘"}
+ nav button:nth-child(4):after{content:"⌕"}
+ nav button:nth-child(5):after{content:"▤"}
+ h1{font-size:30px}
+ .content{padding:15px 10px}
+ .card{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo">NEXORA <span>AI</span></div>
+<nav>
+<button class="active" data-name="Chat intelligent">Chat IA</button>
+<button data-name="Images">Images</button>
+<button data-name="Création de sites">Création de sites</button>
+<button data-name="Recherche">Recherche</button>
+<button data-name="Documents">Documents</button>
+</nav>
+</aside>
+<main>
+<header>
+<strong id="section">✦ Chat intelligent</strong>
+<span class="status">● NEXORA</span>
+</header>
+<div class="content">
+<div class="hero">
+<h1>Bienvenue sur <span>NEXORA</span></h1>
+<p>Une seule plateforme. Des possibilités infinies.<br>Que souhaites-tu faire aujourd'hui ?</p>
+</div>
+<div class="cards">
+<button class="card" data-prompt="Aide-moi à créer un site Internet.">✧<strong>Créer un site</strong><small>Construis ton projet web.</small></button>
+<button class="card" data-prompt="Aide-moi à imaginer une image.">◈<strong>Créer une image</strong><small>Imagine quelque chose.</small></button>
+<button class="card" data-prompt="Aide-moi à programmer une application.">⌘<strong>Programmer</strong><small>Crée du code.</small></button>
+<button class="card" data-prompt="Aide-moi à faire une recherche.">⌕<strong>Recherche</strong><small>Explore un sujet.</small></button>
+</div>
+<div class="chat">
+<div class="messages" id="messages">
+<div class="msg bot">Bonjour ! Je suis NEXORA AI. ✨
+
+Je suis prêt à t'aider dans tes projets !
+
+Attention : mon véritable moteur IA sera connecté dans une prochaine version.</div>
+</div>
+<form id="form">
+<input id="prompt" placeholder="Écris ton message..." autocomplete="off">
+<button>Envoyer</button>
+</form>
+</div>
+</div>
+<footer>© 2026 NEXORA AI</footer>
+</main>
+</div>
+<script>
+const input=document.getElementById("prompt");
+const messages=document.getElementById("messages");
+function add(text,type){
+let d=document.createElement("div");
+d.className="msg "+type;
+d.textContent=text;
+messages.appendChild(d);
+}
+document.getElementById("form").addEventListener("submit",e=>{
+e.preventDefault();
+let text=input.value.trim();
+if(!text)return;
+add(text,"user");
+input.value="";
+setTimeout(()=>add("Merci ! Le cerveau IA sera connecté prochainement. Pour le moment, je suis en version prototype.","bot"),400);
+});
+document.querySelectorAll(".card").forEach(b=>{
+b.onclick=()=>{input.value=b.dataset.prompt;input.focus()};
+});
+document.querySelectorAll("nav button").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.getElementById("section").textContent=b.dataset.name;
+add("Tu as choisi : "+b.dataset.name+". Cette fonctionnalité sera développée prochainement.","bot");
+};
+});
+</script>
+</body>
+</html>
